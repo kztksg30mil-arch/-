@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>宅建5分野 合格クエスト</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="合格クエスト">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
 <style>
   :root{
     --c1:#c0392b; /* 借地借家法 */
@@ -924,6 +932,15 @@ function flipCard(i){
    INIT
    ========================================================= */
 renderHome();
+
+/* ---------- オフライン対応（Service Worker登録） ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // registration失敗（file://表示など）は無視。オンライン表示自体には影響しない
+    });
+  });
+}
 </script>
 </body>
 </html>

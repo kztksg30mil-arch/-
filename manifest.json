@@ -1,0 +1,16 @@
+{
+  "name": "宅建5分野 合格クエスト",
+  "short_name": "合格クエスト",
+  "description": "借地借家法・用途地域用途制限・都市計画法・免許・営業保証金弁済業務保証金を楽しく暗記できるクイズ＆神経衰弱ゲーム",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
