@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>宅建5分野 合格クエスト</title>
+<style>
+  :root{
+    --c1:#c0392b; /* 借地借家法 */
+    --c1b:#e8746a;
+    --c2:#2f6fb0; /* 用途地域 */
+    --c2b:#6ea8e0;
+    --c3:#3f8a5c; /* 都市計画法 */
+    --c3b:#7cc79a;
+    --c4:#d98730; /* 免許 */
+    --c4b:#f0b56b;
+    --c5:#1f4e6b; /* 保証金 */
+    --c5b:#5a8fae;
+    --bg:#0f172a;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --good:#1f9d55;
+    --bad:#d13b3b;
+    --gold:#e0a80e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 800px at 20% -10%, #1e3a5f 0%, var(--bg) 55%), var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:18px;
+  }
+  .app{max-width:880px;margin:0 auto;}
+  .header{
+    text-align:center;color:#f4f6fb;padding:14px 8px 22px;
+  }
+  .header h1{font-size:1.5rem;margin:6px 0 2px;letter-spacing:.02em;}
+  .header p{margin:0;color:#c8d3ea;font-size:.85rem;}
+  .badge-row{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  .pill{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    color:#f4f6fb;padding:6px 14px;border-radius:999px;font-size:.78rem;
+    display:flex;align-items:center;gap:6px;
+  }
+  .pill b{color:#ffd873;}
+
+  .card{
+    background:var(--panel);border-radius:20px;padding:20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+
+  /* ---------- HOME / MAP ---------- */
+  .stagegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;}
+  @media (max-width:560px){.stagegrid{grid-template-columns:1fr;}}
+  .stage{
+    border-radius:16px;padding:16px;color:#fff;position:relative;cursor:pointer;
+    border:none;text-align:left;font-family:inherit;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+    min-height:118px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .stage:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(0,0,0,.28);}
+  .stage:active{transform:translateY(0px) scale(.99);}
+  .stage .icon{font-size:1.8rem;}
+  .stage .title{font-weight:700;font-size:1.02rem;margin-top:4px;line-height:1.3;}
+  .stage .sub{font-size:.72rem;opacity:.9;margin-top:2px;}
+  .stars{margin-top:8px;font-size:.95rem;letter-spacing:2px;}
+  .stars .empty{opacity:.35;}
+  .s1{background:linear-gradient(135deg,var(--c1),var(--c1b));}
+  .s2{background:linear-gradient(135deg,var(--c2),var(--c2b));}
+  .s3{background:linear-gradient(135deg,var(--c3),var(--c3b));}
+  .s4{background:linear-gradient(135deg,var(--c4),var(--c4b));}
+  .s5{background:linear-gradient(135deg,var(--c5),var(--c5b));}
+  .bossbtn{
+    margin-top:14px;width:100%;border:none;border-radius:16px;padding:16px;
+    background:linear-gradient(135deg,#4a1d6e,#8b3fc9);color:#fff;font-weight:700;
+    font-size:1rem;cursor:pointer;box-shadow:0 10px 22px rgba(139,63,201,.35);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .bossbtn:disabled{background:#9aa3b2;box-shadow:none;cursor:not-allowed;opacity:.7;}
+  .footnote{color:var(--muted);font-size:.72rem;margin-top:16px;line-height:1.6;text-align:center;}
+
+  /* ---------- STAGE DETAIL ---------- */
+  .backbtn{
+    background:none;border:none;color:var(--muted);font-size:.85rem;cursor:pointer;
+    padding:4px 0;margin-bottom:6px;display:inline-flex;align-items:center;gap:4px;
+  }
+  .stagehead{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .stagehead .icon2{font-size:2.2rem;}
+  .stagehead h2{margin:0;font-size:1.2rem;}
+  .stagehead p{margin:2px 0 0;color:var(--muted);font-size:.82rem;}
+  .modebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  @media (max-width:520px){.modebtns{grid-template-columns:1fr;}}
+  .modebtn{
+    border:2px solid #e5e7eb;background:#fafafa;border-radius:14px;padding:14px;
+    cursor:pointer;text-align:center;font-weight:700;font-size:.92rem;color:var(--ink);
+    transition:all .15s;
+  }
+  .modebtn:hover{border-color:var(--accent,#888);background:#fff;}
+  .modebtn .mi{font-size:1.5rem;display:block;margin-bottom:4px;}
+  .sheetbtn{
+    margin-top:10px;width:100%;background:#eef2ff;border:1px dashed #b6c2ec;color:#3448a3;
+    border-radius:12px;padding:10px;cursor:pointer;font-size:.85rem;font-weight:600;
+  }
+
+  /* ---------- REFERENCE SHEET ---------- */
+  .sheetwrap h3{font-size:.95rem;margin:16px 0 8px;color:var(--accent,#333);border-left:5px solid var(--accent,#888);padding-left:8px;}
+  table{width:100%;border-collapse:collapse;font-size:.78rem;margin-bottom:6px;}
+  th,td{border:1px solid #e5e7eb;padding:6px 7px;text-align:left;line-height:1.4;}
+  th{background:#f3f4f6;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfc;}
+  .mnemo{
+    background:#fff7e0;border:1px solid #f0d98c;border-radius:10px;padding:10px 12px;
+    font-size:.82rem;margin:10px 0;color:#7a5b00;
+  }
+  .hikkake{
+    background:#fdeeee;border:1px solid #f2b9b9;border-radius:10px;padding:10px 12px;
+    font-size:.82rem;margin:10px 0;color:#9c2626;
+  }
+  .hikkake b, .mnemo b{color:inherit;}
+
+  /* ---------- QUIZ ---------- */
+  .quizbar{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:10px;}
+  .progressbar{height:8px;background:#eee;border-radius:6px;overflow:hidden;flex:1;margin:0 10px;}
+  .progressfill{height:100%;background:var(--accent,#888);transition:width .3s;}
+  .combo{font-weight:700;color:#e07b00;}
+  .qcard{background:#f8fafc;border-radius:14px;padding:16px;margin-top:6px;}
+  .qtag{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;margin-bottom:8px;font-weight:700;}
+  .qtext{font-size:1rem;font-weight:700;line-height:1.5;margin-bottom:14px;white-space:pre-wrap;}
+  .opt{
+    display:block;width:100%;text-align:left;background:#fff;border:2px solid #e5e7eb;
+    border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:pointer;font-size:.9rem;
+    transition:all .12s;color:var(--ink);
+  }
+  .opt:hover{border-color:var(--accent,#888);}
+  .opt.correct{background:#e9f9ee;border-color:var(--good);color:#0f6b30;font-weight:700;}
+  .opt.wrong{background:#fdecec;border-color:var(--bad);color:#9c1f1f;font-weight:700;}
+  .opt.disabled{cursor:default;}
+  .explain{
+    margin-top:12px;background:#eef6ff;border-left:4px solid #3b82f6;padding:10px 12px;
+    border-radius:8px;font-size:.85rem;line-height:1.6;color:#1e3a5f;display:none;
+  }
+  .explain.show{display:block;}
+  .nextbtn{
+    margin-top:14px;width:100%;padding:12px;border:none;border-radius:12px;
+    background:var(--accent,#333);color:#fff;font-weight:700;font-size:.92rem;cursor:pointer;
+    display:none;
+  }
+  .nextbtn.show{display:block;}
+
+  /* ---------- RESULT ---------- */
+  .resulthead{text-align:center;padding:10px 0 16px;}
+  .rank{font-size:3.2rem;font-weight:800;margin:4px 0;}
+  .resultstat{display:flex;justify-content:center;gap:22px;margin:10px 0 18px;font-size:.85rem;color:var(--muted);}
+  .resultstat b{display:block;font-size:1.3rem;color:var(--ink);}
+  .missrow{background:#fff7f7;border:1px solid #f4d3d3;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:.82rem;line-height:1.6;}
+  .missrow b{color:#b91c1c;}
+  .primarybtn{
+    width:100%;padding:13px;border:none;border-radius:12px;background:var(--accent,#333);
+    color:#fff;font-weight:700;font-size:.92rem;cursor:pointer;margin-top:10px;
+  }
+  .ghostbtn{
+    width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;
+    color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer;margin-top:8px;
+  }
+
+  /* ---------- MEMORY GAME ---------- */
+  .memogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+  @media (max-width:480px){.memogrid{grid-template-columns:repeat(2,1fr);}}
+  .memocard{
+    background:var(--accent,#666);color:#fff;border-radius:10px;padding:14px 8px;
+    min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:.78rem;font-weight:700;cursor:pointer;user-select:none;line-height:1.3;
+    transition:transform .15s;
+  }
+  .memocard.flipped{background:#fff;color:var(--ink);border:2px solid var(--accent,#666);}
+  .memocard.matched{background:#e9f9ee;color:#0f6b30;border:2px solid var(--good);cursor:default;opacity:.85;}
+  .memostat{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:4px;}
+
+  /* ---------- confetti ---------- */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+  .conf-piece{position:absolute;top:-20px;border-radius:2px;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9;}}
+
+  .toast{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);
+    background:#1f2937;color:#fff;padding:10px 18px;border-radius:999px;font-size:.82rem;
+    opacity:0;transition:all .25s;pointer-events:none;z-index:1000;max-width:90%;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:520px;margin:60px auto;padding:20px;background:#fff3f3;border:2px solid #e88;border-radius:14px;font-family:sans-serif;color:#7a1f1f;line-height:1.7;">
+    <b>⚠️ このゲームはJavaScriptが必要です。</b><br>
+    今の表示方法（プレビュー機能など）だとJavaScriptが動かないため真っ白になっています。<br><br>
+    <b>iPhoneの場合：</b><br>
+    1. 会話のファイルカードをタップ → 共有ボタン（□に↑）<br>
+    2. 「ファイルに保存」でFilesアプリに保存<br>
+    3. Filesアプリでこのファイルを開く<br>
+    4. 開いたプレビュー画面右上の共有ボタンから「Safariで開く」を選択<br><br>
+    これでSafari上でJavaScriptが動き、ゲームが表示されます。
+  </div>
+</noscript>
+<div id="confetti"></div>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+  <div class="header">
+    <div style="font-size:2rem;">🏆</div>
+    <h1>宅建5分野 合格クエスト</h1>
+    <p>借地借家法 ／ 用途地域・用途制限 ／ 都市計画法 ／ 免許 ／ 営業保証金・弁済業務保証金</p>
+    <div class="badge-row">
+      <div class="pill">💎 スコア <b id="hdScore">0</b></div>
+      <div class="pill">🔥 最大コンボ <b id="hdCombo">0</b></div>
+      <div class="pill">⭐ 星 <b id="hdStars">0</b>/15</div>
+    </div>
+  </div>
+
+  <div class="card" id="main"></div>
+
+  <div class="footnote">
+    本ゲームは提供いただいた暗記シート（2026年8月作成）の内容をもとに作成した学習補助ツールです。数字・制度名は原本の記載に忠実に出題しています。<br>
+    ※ 細かな例外・条例による変更・個別事案については、必ず最新の法令・公式教材・国土交通省資料でご確認ください。
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA — すべて元PDF「宅建・5分野 暗記シート」の記載に準拠
+   ========================================================= */
+const THEMES = [
+{
+  id:1, key:'s1', icon:'🏠', accent:'var(--c1)',
+  title:'借地借家法', sub:'普通30／一般50／事業10〜50／建物譲渡30',
+  sheet:{
+    tables:[
+      {
+        h:'借地の比較',
+        cols:['種類','期間','更新','目的・特徴','契約方式','終了・建物'],
+        rows:[
+          ['普通借地権','30年以上','原則あり','用途制限なし','制約なし','建物買取請求権あり'],
+          ['一般定期借地権','50年以上','なし','用途制限なし','書面等','更新・延長・建物買取請求を排除'],
+          ['事業用定期借地権','10年以上50年未満','なし','事業用建物のみ','公正証書','建物買取請求なし'],
+          ['建物譲渡特約付借地権','30年以上','なし','用途制限なし','特約','30年以上経過後、建物を地主へ譲渡'],
+        ]
+      },
+      {
+        h:'借家の比較',
+        cols:['借家','更新','契約方式','重要ポイント'],
+        rows:[
+          ['普通建物賃貸借','原則あり','書面・口頭可','更新拒絶には正当事由が問題となる'],
+          ['定期建物賃貸借','なし','書面','期間満了で更新なく終了'],
+          ['一時使用目的','借地借家法の適用が限定的','契約内容による','「一時使用」が客観的に認められることが重要'],
+        ]
+      }
+    ],
+    mnemo:'語呂：普通30／一般50／事業10〜50／建物譲渡30',
+    hikkake:'★ひっかけ：「定期借地権」と「定期建物賃貸借」は別物。さらに、事業用定期借地権は住宅用ではない（事業用建物のみ）。'
+  },
+  memo:[
+    ['普通借地権','存続期間30年以上・更新原則あり'],
+    ['一般定期借地権','存続期間50年以上・更新なし'],
+    ['事業用定期借地権','10年以上50年未満・公正証書・事業用建物のみ'],
+    ['建物譲渡特約付借地権','30年以上・30年経過後に建物を地主へ譲渡'],
+    ['普通建物賃貸借','更新拒絶に正当事由が必要'],
+    ['定期建物賃貸借','書面で契約・更新なく期間満了で終了'],
+  ],
+  quiz:[
+    {t:'mc', q:'普通借地権の存続期間として正しいものは？', opt:['10年以上','30年以上','50年以上','20年以上'], a:1, ex:'普通借地権は30年以上。更新は原則あり、用途制限なし、建物買取請求権があります。'},
+    {t:'mc', q:'一般定期借地権の存続期間として正しいものは？', opt:['30年以上','40年以上','50年以上','60年以上'], a:2, ex:'一般定期借地権は50年以上。書面等により、更新・延長・建物買取請求を排除する契約です。'},
+    {t:'mc', q:'事業用定期借地権の存続期間として正しいものは？', opt:['5年以上30年未満','10年以上50年未満','30年以上','50年以上'], a:1, ex:'事業用定期借地権は10年以上50年未満。契約は必ず公正証書によります。'},
+    {t:'mc', q:'建物譲渡特約付借地権の存続期間として正しいものは？', opt:['10年以上','20年以上','30年以上','50年以上'], a:2, ex:'建物譲渡特約付借地権は30年以上。30年以上経過後、建物を地主へ譲渡する特約が付きます。'},
+    {t:'tf', q:'事業用定期借地権は、住宅（居住用建物）を建てる目的でも利用できる。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。事業用定期借地権は「事業用建物のみ」が目的で、住宅用には使えません。'},
+    {t:'mc', q:'事業用定期借地権の契約方式は？', opt:['口頭でよい','書面等','公正証書','届出のみ'], a:2, ex:'事業用定期借地権は必ず公正証書による契約が必要です。一般定期借地権は「書面等」でよい点との違いに注意。'},
+    {t:'tf', q:'「定期借地権」と「定期建物賃貸借」は同じ制度である。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。定期借地権（土地）と定期建物賃貸借（建物）は別の制度。★頻出ひっかけです。'},
+    {t:'mc', q:'普通建物賃貸借で、貸主からの更新拒絶に必要とされるものは？', opt:['特に理由は不要','正当事由','公正証書','裁判所の許可のみ'], a:1, ex:'普通建物賃貸借は更新が原則あり、更新拒絶には正当事由が問題となります。'},
+    {t:'mc', q:'定期建物賃貸借の契約方式は？', opt:['口頭でも可','書面','公正証書のみ','届出制'], a:1, ex:'定期建物賃貸借は書面による契約が必要で、期間満了により更新なく終了します。'},
+    {t:'tf', q:'普通借地権には建物買取請求権が認められている。', opt:['○ 正しい','× 誤り'], a:0, ex:'正しいです。普通借地権は建物買取請求権あり。一方、一般定期借地権・事業用定期借地権は建物買取請求を排除／なしとされます。'},
+    {t:'mc', q:'建物譲渡特約付借地権について正しい説明は？', opt:['更新が原則ある','30年以上経過後、建物を地主へ譲渡する','事業用建物にしか使えない','契約は口頭でよい'], a:1, ex:'建物譲渡特約付借地権は30年以上経過後、建物を地主へ譲渡する特約付きの制度です（更新なし）。'},
+    {t:'mc', q:'語呂「普通30／一般50／事業10〜50／建物譲渡30」の空欄、事業用定期借地権に対応する数字は？', opt:['10〜50','30〜50','5〜30','20〜60'], a:0, ex:'事業用定期借地権＝10年以上50年未満。「事業10〜50」で覚えましょう。'},
+  ]
+},
+{
+  id:2, key:'s2', icon:'🏙️', accent:'var(--c2)',
+  title:'用途地域・用途制限', sub:'2・2・3・1・2・3＝13地域',
+  sheet:{
+    tables:[
+      {
+        h:'13地域の内訳',
+        cols:['グループ','用途地域','覚え方'],
+        rows:[
+          ['低層住宅','第一種低層／第二種低層','低層＝2'],
+          ['中高層住宅','第一種中高層／第二種中高層','中高層＝2'],
+          ['住居','第一種住居／第二種住居／準住居','住居＝3'],
+          ['田園','田園住居','田園＝1'],
+          ['商業','近隣商業／商業','商業＝2'],
+          ['工業','準工業／工業／工業専用','工業＝3'],
+        ]
+      },
+      {
+        h:'用途制限（代表施設の可否）',
+        cols:['代表施設','住居系','商業系','準工業','工業','工業専用'],
+        rows:[
+          ['住宅','○','○','○','○','×'],
+          ['店舗','地域・規模で制限','○','○','○','×'],
+          ['学校・病院','地域・規模で制限','○','×','×','×'],
+          ['ホテル・旅館','地域・規模で制限','○','○','×','×'],
+          ['大規模工場','×','×','×','○','○'],
+        ]
+      }
+    ],
+    mnemo:'数字：2・2・3・1・2・3＝13地域（低層2→中高層2→住居3→田園1→商業2→工業3）',
+    hikkake:'★最重要：工業地域＝住宅を建てられる。一方、工業専用地域＝住宅・店舗・学校・病院・ホテル等は不可。'
+  },
+  memo:[
+    ['低層住宅系','第一種低層・第二種低層の2種類'],
+    ['中高層住宅系','第一種中高層・第二種中高層の2種類'],
+    ['住居系','第一種住居・第二種住居・準住居の3種類'],
+    ['田園住居地域','1種類のみ'],
+    ['商業系','近隣商業・商業の2種類'],
+    ['工業系','準工業・工業・工業専用の3種類'],
+  ],
+  quiz:[
+    {t:'mc', q:'用途地域は全部で何種類あるか？', opt:['10種類','12種類','13種類','15種類'], a:2, ex:'用途地域は13種類。2（低層）・2（中高層）・3（住居）・1（田園）・2（商業）・3（工業）＝13で覚えます。'},
+    {t:'mc', q:'「低層住宅」グループに含まれる用途地域の数は？', opt:['1','2','3','4'], a:1, ex:'低層住宅＝第一種低層・第二種低層の2種類です。'},
+    {t:'mc', q:'「住居」グループ（第一種住居・第二種住居・準住居）は何種類か？', opt:['1','2','3','4'], a:2, ex:'住居グループは3種類。中高層グループ（2種類）と混同しないよう注意。'},
+    {t:'mc', q:'田園住居地域は何種類あるか？', opt:['0','1','2','3'], a:1, ex:'田園住居地域は1種類のみです。'},
+    {t:'mc', q:'「工業」グループ（準工業・工業・工業専用）は何種類か？', opt:['2','3','4','1'], a:1, ex:'工業グループは準工業・工業・工業専用の3種類です。'},
+    {t:'tf', q:'工業地域には住宅を建てることができる。', opt:['○ 正しい','× 誤り'], a:0, ex:'正しいです。工業地域は住宅○。★最重要ポイントです。'},
+    {t:'tf', q:'工業専用地域には住宅を建てることができる。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。工業専用地域は住宅×。工業地域（住宅○）との違いが最頻出のひっかけです。'},
+    {t:'mc', q:'大規模工場を建てられるのはどの地域か？', opt:['住居系のみ','商業系のみ','工業地域・工業専用地域','準工業地域のみ'], a:2, ex:'大規模工場は工業地域・工業専用地域でのみ可能。住居系・商業系・準工業では×です。'},
+    {t:'tf', q:'学校・病院は工業地域に建てることができる。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。学校・病院は準工業・工業・工業専用のいずれも×とされています。'},
+    {t:'tf', q:'ホテル・旅館は準工業地域に建てることができる。', opt:['○ 正しい','× 誤り'], a:0, ex:'正しいです。ホテル・旅館は準工業では建築可、工業・工業専用では×です。'},
+    {t:'mc', q:'店舗が建てられないのはどの地域か？', opt:['商業系','準工業','工業','工業専用'], a:3, ex:'店舗は工業専用地域では×。商業系・準工業・工業では建築可とされています。'},
+    {t:'mc', q:'用途地域を並べる基本の順序「低層→中高層→住居→田園→商業→工業」の数字の並びは？', opt:['2・2・3・1・2・3','3・2・2・1・3・2','1・2・2・3・2・3','2・3・2・1・2・3'], a:0, ex:'2（低層）・2（中高層）・3（住居）・1（田園）・2（商業）・3（工業）＝13、の並びで固定して覚えます。'},
+  ]
+},
+{
+  id:3, key:'s3', icon:'🏗️', accent:'var(--c3)',
+  title:'都市計画法', sub:'市街化1,000／非線引き3,000／区域外1ha',
+  sheet:{
+    tables:[
+      {
+        h:'開発許可が必要となる規模',
+        cols:['区域','原則として許可が必要となる開発行為','暗記'],
+        rows:[
+          ['市街化区域','1,000㎡以上','1,000'],
+          ['三大都市圏の一定区域','500㎡以上','500'],
+          ['市街化調整区域','原則すべて','全部'],
+          ['非線引き都市計画区域','3,000㎡以上','3,000'],
+          ['準都市計画区域','3,000㎡以上','3,000'],
+          ['都市計画区域・準都市計画区域外','1ha以上','1ha'],
+        ]
+      },
+      {
+        h:'誰が・どこで・何をする？',
+        cols:['論点','基本','ひっかけ'],
+        rows:[
+          ['開発許可','都道府県知事等','指定都市・中核市等では市長等が許可権者となる場合あり'],
+          ['市街化調整区域','原則すべて許可対象','「区域だから全部建築不可」ではない。開発許可と建築許可等を区別'],
+          ['条例による引下げ','可能な場合あり','「1,000・3,000」が常に絶対値ではない'],
+        ]
+      }
+    ],
+    mnemo:'数字：1,000 → 3,000 → 1ha。市街化調整区域は「原則すべて」。',
+    hikkake:'★ひっかけ：開発許可の対象規模と、建築確認・建築許可など別制度の数字を混同しない。'
+  },
+  memo:[
+    ['市街化区域','1,000㎡以上で開発許可が必要'],
+    ['三大都市圏の一定区域','500㎡以上で開発許可が必要'],
+    ['市街化調整区域','面積を問わず原則すべて許可が必要'],
+    ['非線引き都市計画区域','3,000㎡以上で開発許可が必要'],
+    ['準都市計画区域','3,000㎡以上で開発許可が必要'],
+    ['区域外（都市計画区域外等）','1ha以上で開発許可が必要'],
+  ],
+  quiz:[
+    {t:'mc', q:'市街化区域で開発許可が必要となる規模は？', opt:['500㎡以上','1,000㎡以上','3,000㎡以上','1ha以上'], a:1, ex:'市街化区域は1,000㎡以上で原則、開発許可が必要です。'},
+    {t:'mc', q:'三大都市圏の一定区域で開発許可が必要となる規模は？', opt:['300㎡以上','500㎡以上','1,000㎡以上','3,000㎡以上'], a:1, ex:'三大都市圏の一定区域は500㎡以上です。市街化区域の原則（1,000㎡）より小さい点に注意。'},
+    {t:'mc', q:'市街化調整区域における開発許可の扱いとして正しいのは？', opt:['1,000㎡以上のみ許可対象','3,000㎡以上のみ許可対象','原則すべてが許可対象','許可は不要'], a:2, ex:'市街化調整区域は原則すべてが開発許可の対象です（面積の下限なし）。'},
+    {t:'mc', q:'非線引き都市計画区域で開発許可が必要となる規模は？', opt:['1,000㎡以上','3,000㎡以上','1ha以上','500㎡以上'], a:1, ex:'非線引き都市計画区域は3,000㎡以上です。準都市計画区域と同じ数字なので合わせて覚えます。'},
+    {t:'mc', q:'準都市計画区域で開発許可が必要となる規模は？', opt:['1,000㎡以上','3,000㎡以上','1ha以上','500㎡以上'], a:1, ex:'準都市計画区域は3,000㎡以上。非線引き都市計画区域と同じです。'},
+    {t:'mc', q:'都市計画区域・準都市計画区域外で開発許可が必要となる規模は？', opt:['3,000㎡以上','5,000㎡以上','1ha以上','2ha以上'], a:2, ex:'区域外は1ha（10,000㎡）以上です。数字は「1,000→3,000→1ha」の順で大きくなると覚えます。'},
+    {t:'mc', q:'開発許可の許可権者は原則として誰か？', opt:['市町村長','都道府県知事等','国土交通大臣','法務大臣'], a:1, ex:'開発許可の許可権者は原則、都道府県知事等です。'},
+    {t:'tf', q:'指定都市・中核市等では、市長等が開発許可の許可権者となる場合がある。', opt:['○ 正しい','× 誤り'], a:0, ex:'正しいです。指定都市・中核市等では市長等が許可権者となる場合があります。'},
+    {t:'tf', q:'市街化調整区域は「区域だから全部建築不可」という意味である。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。市街化調整区域＝開発許可が原則すべて必要というだけで、開発許可と建築確認・建築許可等は別制度として区別します。'},
+    {t:'tf', q:'条例により、開発許可が必要となる規模（1,000㎡・3,000㎡等）が引き下げられる場合がある。', opt:['○ 正しい','× 誤り'], a:0, ex:'正しいです。「1,000・3,000」は絶対値ではなく、条例による引下げがあり得る点がひっかけとして出題されます。'},
+  ]
+},
+{
+  id:4, key:'s4', icon:'📜', accent:'var(--c4)',
+  title:'免許・届出・期間・罰則', sub:'5年／90〜30日前／30日以内／3年・300万円',
+  sheet:{
+    tables:[
+      {
+        h:'免許・届出・罰則の基本',
+        cols:['項目','暗記','誰に・いつ'],
+        rows:[
+          ['免許の有効期間','5年','更新も5年ごと'],
+          ['更新申請','満了日の90日前〜30日前','免許権者へ'],
+          ['変更の届出','変更後30日以内','免許権者へ'],
+          ['廃業等の届出','原則30日以内','免許権者へ（事由により届出義務者が異なる）'],
+          ['無免許営業','3年以下の懲役または300万円以下の罰金等','—'],
+        ]
+      },
+      {
+        h:'「30日以内」の内訳',
+        cols:['変更・廃業等','基本期限','ポイント'],
+        rows:[
+          ['商号・名称、役員、代表者等の変更','変更日から30日以内','法定の届出事項に該当するか確認'],
+          ['主たる事務所等の変更','変更日から30日以内が基本','免許換えが絡む場合は別途整理'],
+          ['個人業者の死亡','死亡を知った日から30日以内','相続人が届出'],
+          ['法人の解散等','原則30日以内','届出義務者を確認'],
+        ]
+      }
+    ],
+    mnemo:'語呂：免許＝5年／更新＝90〜30日前／変更＝30日以内／無免許＝3年・300万円',
+    hikkake:'免許権者：2以上の都道府県に事務所を設置する場合は国土交通大臣、1都道府県内のみなら都道府県知事。'
+  },
+  memo:[
+    ['免許の有効期間','5年（更新も5年ごと）'],
+    ['更新申請の期間','満了日の90日前〜30日前に免許権者へ'],
+    ['変更の届出','変更後30日以内に免許権者へ'],
+    ['廃業等の届出','原則30日以内に免許権者へ'],
+    ['無免許営業の罰則','3年以下の懲役または300万円以下の罰金等'],
+    ['個人業者の死亡','死亡を知った日から30日以内・相続人が届出'],
+  ],
+  quiz:[
+    {t:'mc', q:'宅建業免許の有効期間は？', opt:['3年','5年','10年','無期限'], a:1, ex:'免許の有効期間は5年。更新も5年ごとです。'},
+    {t:'mc', q:'免許の更新申請はいつ行うか？', opt:['満了日の30日前まで','満了日の90日前〜30日前','満了日の当日まで','満了後30日以内'], a:1, ex:'更新申請は満了日の90日前〜30日前の間に免許権者へ行います。「30日前まで」だけで覚えないよう注意。'},
+    {t:'mc', q:'商号や役員等の変更があった場合の届出期限は？', opt:['変更後14日以内','変更後30日以内','変更後60日以内','届出不要'], a:1, ex:'変更の届出は変更後30日以内に免許権者へ行います。'},
+    {t:'mc', q:'廃業等の届出の基本期限は？', opt:['原則14日以内','原則30日以内','原則60日以内','原則90日以内'], a:1, ex:'廃業等の届出は原則30日以内。事由により届出義務者が異なる点も押さえます。'},
+    {t:'mc', q:'無免許営業に対する罰則として正しいものは？', opt:['罰金のみ50万円以下','3年以下の懲役または300万円以下の罰金等','1年以下の懲役のみ','行政指導のみ'], a:1, ex:'無免許営業は3年以下の懲役または300万円以下の罰金等。「罰金だけ」としない点に注意。'},
+    {t:'mc', q:'2以上の都道府県に事務所を設置する宅建業者の免許権者は？', opt:['都道府県知事','市町村長','国土交通大臣','法務大臣'], a:2, ex:'2以上の都道府県に事務所を設置する場合は国土交通大臣が免許権者です。'},
+    {t:'mc', q:'1都道府県内のみに事務所がある宅建業者の免許権者は？', opt:['都道府県知事','国土交通大臣','市町村長','法務大臣'], a:0, ex:'1都道府県内のみなら都道府県知事が免許権者です。'},
+    {t:'mc', q:'個人業者が死亡した場合、届出義務者は誰か？', opt:['配偶者のみ','相続人','従業員','免許権者自身'], a:1, ex:'個人業者の死亡の場合、相続人が死亡を知った日から30日以内に届け出ます。'},
+    {t:'mc', q:'個人業者の死亡の届出期限の起算点は？', opt:['死亡日そのもの','死亡を知った日','葬儀の翌日','遺産分割の完了日'], a:1, ex:'「死亡を知った日」から30日以内が起算点です。「死亡日」ではない点がひっかけになりえます。'},
+    {t:'tf', q:'免許の更新申請は「満了日の30日前まで」にすればよい。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。正しくは「満了日の90日前〜30日前」の期間内。「30日前まで」だけで覚えると誤ります。'},
+  ]
+},
+{
+  id:5, key:'s5', icon:'💰', accent:'var(--c5)',
+  title:'営業保証金・弁済業務保証金', sub:'営業1,000・500／分担60・30',
+  sheet:{
+    tables:[
+      {
+        h:'金額の比較',
+        cols:['区分','営業保証金','弁済業務保証金分担金'],
+        rows:[
+          ['本店（主たる事務所）','1,000万円','60万円'],
+          ['支店1か所','500万円','30万円'],
+          ['支店2か所','1,000万円','60万円'],
+          ['支店3か所','1,500万円','90万円'],
+        ]
+      },
+      {
+        h:'制度の違い',
+        cols:['制度','納める先','関係'],
+        rows:[
+          ['営業保証金','主たる事務所の最寄りの供託所','保証協会に加入しない場合の基本制度'],
+          ['弁済業務保証金分担金','宅建業保証協会','保証協会の社員になる場合、営業保証金の代わりに納付'],
+        ]
+      }
+    ],
+    mnemo:'数字の呪文：営業保証金＝1,000・500／保証協会＝60・30',
+    hikkake:'★ひっかけ：「営業保証金を供託して、さらに弁済業務保証金分担金も払う」わけではない。保証協会の社員となった者は、営業保証金の供託に代えて分担金を納付する。'
+  },
+  memo:[
+    ['営業保証金（本店）','1,000万円'],
+    ['営業保証金（支店1か所につき）','500万円'],
+    ['分担金（本店）','60万円'],
+    ['分担金（支店1か所につき）','30万円'],
+    ['営業保証金の納付先','主たる事務所の最寄りの供託所'],
+    ['分担金の納付先','宅建業保証協会'],
+  ],
+  quiz:[
+    {t:'mc', q:'営業保証金、本店（主たる事務所）分の金額は？', opt:['500万円','1,000万円','1,500万円','2,000万円'], a:1, ex:'営業保証金の本店分は1,000万円です。'},
+    {t:'mc', q:'営業保証金、支店1か所につき加算される金額は？', opt:['300万円','500万円','700万円','1,000万円'], a:1, ex:'営業保証金は支店1か所につき500万円が加算されます。'},
+    {t:'mc', q:'弁済業務保証金分担金、本店（主たる事務所）分の金額は？', opt:['30万円','60万円','90万円','120万円'], a:1, ex:'弁済業務保証金分担金の本店分は60万円です。'},
+    {t:'mc', q:'弁済業務保証金分担金、支店1か所につき加算される金額は？', opt:['10万円','30万円','50万円','60万円'], a:1, ex:'分担金は支店1か所につき30万円が加算されます。'},
+    {t:'mc', q:'本店＋支店2か所の場合、営業保証金の合計額は？', opt:['1,500万円','2,000万円','2,500万円','3,000万円'], a:1, ex:'1,000万円（本店）＋500万円×2（支店2）＝2,000万円です。'},
+    {t:'mc', q:'本店＋支店3か所の場合、弁済業務保証金分担金の合計額は？', opt:['90万円','120万円','150万円','180万円'], a:2, ex:'60万円（本店）＋30万円×3（支店3）＝150万円です。'},
+    {t:'mc', q:'営業保証金はどこに納める（供託する）か？', opt:['宅建業保証協会','主たる事務所の最寄りの供託所','国土交通省','都道府県庁の窓口のみ'], a:1, ex:'営業保証金は主たる事務所の最寄りの供託所に供託します。'},
+    {t:'mc', q:'弁済業務保証金分担金はどこに納めるか？', opt:['最寄りの供託所','宅建業保証協会','法務局','国土交通大臣'], a:1, ex:'弁済業務保証金分担金は宅建業保証協会に納付します。'},
+    {t:'tf', q:'保証協会の社員となった宅建業者は、営業保証金を供託した上で、さらに弁済業務保証金分担金も納付する。', opt:['○ 正しい','× 誤り'], a:1, ex:'誤りです。保証協会の社員となった者は、営業保証金の供託に「代えて」分担金を納付します。両方払うわけではありません。★最頻出ひっかけ。'},
+    {t:'tf', q:'保証協会に加入しない宅建業者の基本制度は営業保証金である。', opt:['○ 正しい','× 誤り'], a:0, ex:'正しいです。営業保証金は、保証協会に加入しない場合の基本制度です。'},
+  ]
+}
+];
+
+/* ---- ひっかけ祭り（ボスラウンド）：各テーマの★ひっかけを中心に再編成 ---- */
+function buildBossQuestions(){
+  const picks = [];
+  THEMES.forEach(th=>{
+    // 各テーマからひっかけ系(tf含む)を2問ずつピック
+    const tfQs = th.quiz.filter(q=>q.t==='tf');
+    const mcQs = th.quiz.filter(q=>q.t==='mc');
+    const chosen = [...tfQs.slice(0,1), ...mcQs.slice(0,1)];
+    chosen.forEach(q=>picks.push({...q, theme:th.title, accent:th.accent}));
+  });
+  return shuffle(picks);
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const state = {
+  score:0,
+  maxCombo:0,
+  stageStars:{1:0,2:0,3:0,4:0,5:0},
+  screen:'home',
+  currentThemeId:null,
+  quizQueue:[],
+  quizIndex:0,
+  correctCount:0,
+  combo:0,
+  answered:false,
+  wrongList:[],
+  isBoss:false,
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function themeById(id){return THEMES.find(t=>t.id===id);}
+
+function updateHeader(){
+  document.getElementById('hdScore').textContent = state.score;
+  document.getElementById('hdCombo').textContent = state.maxCombo;
+  const totalStars = Object.values(state.stageStars).reduce((a,b)=>a+b,0);
+  document.getElementById('hdStars').textContent = totalStars;
+}
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 1800);
+}
+
+function confettiBurst(){
+  const holder = document.getElementById('confetti');
+  const colors = ['#e0a80e','#c0392b','#2f6fb0','#3f8a5c','#8b3fc9','#d98730'];
+  for(let i=0;i<60;i++){
+    const p = document.createElement('div');
+    p.className='conf-piece';
+    const size = 6+Math.random()*6;
+    p.style.width=size+'px';
+    p.style.height=(size*0.4)+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (2.2+Math.random()*1.6)+'s';
+    p.style.animationDelay = (Math.random()*0.3)+'s';
+    holder.appendChild(p);
+    setTimeout(()=>p.remove(), 4200);
+  }
+}
+
+/* =========================================================
+   RENDER: HOME
+   ========================================================= */
+function renderHome(){
+  state.screen='home';
+  const allCleared = THEMES.every(t=>state.stageStars[t.id] > 0);
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div style="font-size:.85rem;color:var(--muted);margin-bottom:10px;">ステージを選んで挑戦しよう。クイズと神経衰弱、好きなモードで暗記できます。</div>
+    <div class="stagegrid">
+      ${THEMES.map(t=>`
+        <button class="stage ${t.key}" onclick="openStage(${t.id})">
+          <div class="icon">${t.icon}</div>
+          <div>
+            <div class="title">${t.title}</div>
+            <div class="sub">${t.sub}</div>
+            <div class="stars">${starString(state.stageStars[t.id])}</div>
+          </div>
+        </button>
+      `).join('')}
+    </div>
+    <button class="bossbtn" ${allCleared? '' : 'disabled'} onclick="${allCleared ? 'startBoss()' : ''}">
+      ${allCleared ? '👑 ひっかけ祭り（総合ボス）に挑戦！' : '🔒 全5ステージをクリアするとボス出現'}
+    </button>
+  `;
+  updateHeader();
+}
+
+function starString(n){
+  let s='';
+  for(let i=0;i<3;i++){
+    s += i<n ? '⭐' : '<span class="empty">⭐</span>';
+  }
+  return s;
+}
+
+/* =========================================================
+   RENDER: STAGE DETAIL
+   ========================================================= */
+function openStage(id){
+  state.currentThemeId = id;
+  const t = themeById(id);
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <button class="backbtn" onclick="renderHome()">← ステージ選択に戻る</button>
+    <div class="stagehead">
+      <div class="icon2">${t.icon}</div>
+      <div>
+        <h2>${t.title}</h2>
+        <p>${t.sub}</p>
+      </div>
+    </div>
+    <div class="stars" style="font-size:1.1rem;">${starString(state.stageStars[id])}</div>
+    <div class="modebtns">
+      <button class="modebtn" style="--accent:${t.accent}" onclick="startQuiz(${id})">
+        <span class="mi">📝</span>クイズに挑戦<br><span style="font-weight:400;font-size:.72rem;color:var(--muted);">全${t.quiz.length}問</span>
+      </button>
+      <button class="modebtn" style="--accent:${t.accent}" onclick="startMemory(${id})">
+        <span class="mi">🃏</span>神経衰弱で暗記<br><span style="font-weight:400;font-size:.72rem;color:var(--muted);">ペアを揃えよう</span>
+      </button>
+    </div>
+    <button class="sheetbtn" onclick="showSheet(${id})">📖 暗記シート（元ネタの表）を見る</button>
+  `;
+}
+
+/* =========================================================
+   RENDER: REFERENCE SHEET
+   ========================================================= */
+function showSheet(id, fromBoss){
+  const t = themeById(id);
+  const main = document.getElementById('main');
+  const backAction = fromBoss ? `renderHome()` : `openStage(${id})`;
+  main.innerHTML = `
+    <button class="backbtn" onclick="${backAction}">← 戻る</button>
+    <div class="stagehead">
+      <div class="icon2">${t.icon}</div>
+      <div><h2>${t.title}</h2><p>暗記シート（原本の表）</p></div>
+    </div>
+    <div class="sheetwrap" style="--accent:${t.accent}">
+      ${t.sheet.tables.map(tb=>`
+        <h3 style="--accent:${t.accent}">${tb.h}</h3>
+        <table>
+          <thead><tr>${tb.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${tb.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      `).join('')}
+      <div class="mnemo">🎵 ${t.sheet.mnemo}</div>
+      <div class="hikkake">⚠️ ${t.sheet.hikkake}</div>
+    </div>
+    <button class="primarybtn" style="--accent:${t.accent};background:${t.accent}" onclick="startQuiz(${id})">この内容でクイズに挑戦する →</button>
+  `;
+}
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+function startQuiz(id){
+  const t = themeById(id);
+  state.isBoss = false;
+  state.currentThemeId = id;
+  state.quizQueue = shuffle(t.quiz).map(q=>({...q, accent:t.accent, theme:t.title}));
+  state.quizIndex = 0;
+  state.correctCount = 0;
+  state.combo = 0;
+  state.wrongList = [];
+  renderQuestion();
+}
+
+function startBoss(){
+  state.isBoss = true;
+  state.quizQueue = buildBossQuestions();
+  state.quizIndex = 0;
+  state.correctCount = 0;
+  state.combo = 0;
+  state.wrongList = [];
+  renderQuestion();
+}
+
+function renderQuestion(){
+  state.answered = false;
+  const q = state.quizQueue[state.quizIndex];
+  const total = state.quizQueue.length;
+  const accent = q.accent;
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <button class="backbtn" onclick="confirmExitQuiz()">← 中断してステージ選択に戻る</button>
+    <div class="quizbar">
+      <span>問題 ${state.quizIndex+1} / ${total}</span>
+      <div class="progressbar"><div class="progressfill" style="--accent:${accent};background:${accent};width:${(state.quizIndex)/total*100}%"></div></div>
+      <span class="combo">🔥${state.combo}</span>
+    </div>
+    <div class="qcard">
+      ${state.isBoss ? `<span class="qtag">${q.theme}</span>` : ''}
+      <div class="qtext">${q.q}</div>
+      <div id="optWrap">
+        ${q.opt.map((o,i)=>`<button class="opt" data-i="${i}" onclick="selectAnswer(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="explain" id="explainBox"></div>
+      <button class="nextbtn" id="nextBtn" style="background:${accent}" onclick="nextQuestion()">${state.quizIndex+1>=total ? '結果を見る →' : '次の問題へ →'}</button>
+    </div>
+  `;
+}
+
+function selectAnswer(i){
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.quizQueue[state.quizIndex];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach((el,idx)=>{
+    el.classList.add('disabled');
+    if(idx===q.a) el.classList.add('correct');
+    if(idx===i && i!==q.a) el.classList.add('wrong');
+  });
+  const box = document.getElementById('explainBox');
+  box.classList.add('show');
+  if(i===q.a){
+    state.correctCount++;
+    state.combo++;
+    if(state.combo>state.maxCombo) state.maxCombo = state.combo;
+    const gained = 10 + Math.min(state.combo*2, 20);
+    state.score += gained;
+    box.innerHTML = `✅ 正解！（+${gained}点） ${q.ex}`;
+    if(state.combo>0 && state.combo%3===0) toast(`🔥 ${state.combo}コンボ！ 好調です！`);
+  } else {
+    state.combo = 0;
+    state.wrongList.push(q);
+    box.innerHTML = `❌ 不正解。正解は「${q.opt[q.a]}」。 ${q.ex}`;
+  }
+  updateHeader();
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion(){
+  state.quizIndex++;
+  if(state.quizIndex >= state.quizQueue.length){
+    if(state.isBoss) renderBossResult(); else renderResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function confirmExitQuiz(){
+  renderHome();
+}
+
+/* ---------- RESULT ---------- */
+function rankFor(pct){
+  if(pct>=90) return {label:'S', color:'#e0a80e'};
+  if(pct>=75) return {label:'A', color:'#2f6fb0'};
+  if(pct>=60) return {label:'B', color:'#3f8a5c'};
+  return {label:'C', color:'#c0392b'};
+}
+function starsFor(pct){
+  if(pct===100) return 3;
+  if(pct>=80) return 2;
+  if(pct>=50) return 1;
+  return 0;
+}
+
+function renderResult(){
+  const id = state.currentThemeId;
+  const t = themeById(id);
+  const total = state.quizQueue.length;
+  const pct = Math.round(state.correctCount/total*100);
+  const rank = rankFor(pct);
+  const newStars = starsFor(pct);
+  const improved = newStars > state.stageStars[id];
+  if(improved){
+    state.stageStars[id] = newStars;
+    confettiBurst();
+  }
+  updateHeader();
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="resulthead">
+      <div style="font-size:.85rem;color:var(--muted);">${t.icon} ${t.title}｜クイズ結果</div>
+      <div class="rank" style="color:${rank.color}">${rank.label}</div>
+      <div class="stars" style="font-size:1.4rem;">${starString(newStars)}</div>
+    </div>
+    <div class="resultstat">
+      <div>正答数<b>${state.correctCount}/${total}</b></div>
+      <div>正答率<b>${pct}%</b></div>
+      <div>最大コンボ<b>${state.maxCombo}</b></div>
+    </div>
+    ${state.wrongList.length ? `
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:8px;">📌 復習ポイント</div>
+      ${state.wrongList.map(q=>`<div class="missrow"><b>${q.q}</b><br>正解：${q.opt[q.a]}<br>${q.ex}</div>`).join('')}
+    ` : `<div class="missrow" style="background:#e9f9ee;border-color:#bfe7cc;color:#0f6b30;"><b>🎉 全問正解！</b> このテーマは完璧です。</div>`}
+    <button class="primarybtn" style="background:${t.accent}" onclick="startQuiz(${id})">🔁 もう一度挑戦</button>
+    <button class="ghostbtn" onclick="showSheet(${id})">📖 暗記シートを見直す</button>
+    <button class="ghostbtn" onclick="renderHome()">🗺️ ステージ選択に戻る</button>
+  `;
+}
+
+function renderBossResult(){
+  const total = state.quizQueue.length;
+  const pct = Math.round(state.correctCount/total*100);
+  const rank = rankFor(pct);
+  if(pct>=75) confettiBurst();
+  updateHeader();
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="resulthead">
+      <div style="font-size:.85rem;color:var(--muted);">👑 ひっかけ祭り（総合ボス）結果</div>
+      <div class="rank" style="color:${rank.color}">${rank.label}</div>
+    </div>
+    <div class="resultstat">
+      <div>正答数<b>${state.correctCount}/${total}</b></div>
+      <div>正答率<b>${pct}%</b></div>
+      <div>最大コンボ<b>${state.maxCombo}</b></div>
+    </div>
+    ${state.wrongList.length ? `
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:8px;">📌 復習ポイント</div>
+      ${state.wrongList.map(q=>`<div class="missrow"><b>[${q.theme}] ${q.q}</b><br>正解：${q.opt[q.a]}<br>${q.ex}</div>`).join('')}
+    ` : `<div class="missrow" style="background:#e9f9ee;border-color:#bfe7cc;color:#0f6b30;"><b>🎉 全問正解！ひっかけ問題を完全制覇！</b></div>`}
+    <button class="primarybtn" style="background:#8b3fc9" onclick="startBoss()">🔁 ボアに再挑戦</button>
+    <button class="ghostbtn" onclick="renderHome()">🗺️ ステージ選択に戻る</button>
+  `;
+}
+
+/* =========================================================
+   MEMORY GAME (神経衰弱)
+   ========================================================= */
+const memoState = {cards:[], flipped:[], matched:0, moves:0, locked:false, themeId:null};
+
+function startMemory(id){
+  const t = themeById(id);
+  memoState.themeId = id;
+  const pairs = t.memo;
+  let cards = [];
+  pairs.forEach((p,idx)=>{
+    cards.push({key:idx, text:p[0], pairText:p[1], side:'a'});
+    cards.push({key:idx, text:p[1], pairText:p[0], side:'b'});
+  });
+  cards = shuffle(cards);
+  memoState.cards = cards;
+  memoState.flipped = [];
+  memoState.matched = 0;
+  memoState.moves = 0;
+  memoState.locked = false;
+  renderMemory();
+}
+
+function renderMemory(){
+  const t = themeById(memoState.themeId);
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <button class="backbtn" onclick="openStage(${t.id})">← ステージに戻る</button>
+    <div class="stagehead">
+      <div class="icon2">${t.icon}</div>
+      <div><h2>${t.title}</h2><p>神経衰弱でペアを揃えよう（用語 ⇄ 内容）</p></div>
+    </div>
+    <div class="memostat">
+      <span>手数：${memoState.moves}</span>
+      <span>揃った数：${memoState.matched}/${t.memo.length}</span>
+    </div>
+    <div class="memogrid" id="memogrid" style="--accent:${t.accent}">
+      ${memoState.cards.map((c,i)=>`
+        <div class="memocard" style="--accent:${t.accent}" data-i="${i}" onclick="flipCard(${i})">?</div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function flipCard(i){
+  if(memoState.locked) return;
+  const cardEl = document.querySelectorAll('.memocard')[i];
+  if(cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+  if(memoState.flipped.length>=2) return;
+
+  cardEl.classList.add('flipped');
+  cardEl.textContent = memoState.cards[i].text;
+  memoState.flipped.push(i);
+
+  if(memoState.flipped.length===2){
+    memoState.moves++;
+    document.querySelector('.memostat span:first-child').textContent = `手数：${memoState.moves}`;
+    const [a,b] = memoState.flipped;
+    const ca = memoState.cards[a], cb = memoState.cards[b];
+    if(ca.key===cb.key && ca.side!==cb.side){
+      memoState.locked = true;
+      setTimeout(()=>{
+        document.querySelectorAll('.memocard')[a].classList.add('matched');
+        document.querySelectorAll('.memocard')[b].classList.add('matched');
+        memoState.matched++;
+        memoState.flipped=[];
+        memoState.locked=false;
+        document.querySelector('.memostat span:last-child').textContent = `揃った数：${memoState.matched}/${themeById(memoState.themeId).memo.length}`;
+        state.score += 15;
+        updateHeader();
+        if(memoState.matched===themeById(memoState.themeId).memo.length){
+          confettiBurst();
+          toast('🎉 神経衰弱コンプリート！ +ボーナス');
+          state.score += 30;
+          updateHeader();
+        }
+      }, 450);
+    } else {
+      memoState.locked = true;
+      setTimeout(()=>{
+        [a,b].forEach(idx=>{
+          const el = document.querySelectorAll('.memocard')[idx];
+          el.classList.remove('flipped');
+          el.textContent='?';
+        });
+        memoState.flipped=[];
+        memoState.locked=false;
+      }, 800);
+    }
+  }
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderHome();
+</script>
+</body>
+</html>
